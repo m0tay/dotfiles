@@ -48,9 +48,9 @@
       "modrinth"
       "macusb"
       "vorssaint"
-      "caskhub"
-      "codex"
       "snapzy"
+      "codex-app"
+      "zed"
       "mach-local/validation/mach" # Verified local archive; public release pending GitHub authentication.
 
       "font-0xproto-nerd-font"
