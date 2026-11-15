@@ -11,6 +11,7 @@
     fastfetch
     direnv
     nh
+    tree
 
     uutils-coreutils-noprefix
     fzf
@@ -35,6 +36,8 @@
     newsraft
     nixd
     alejandra
+    codex
+    btop
 
     nmap
     ipcalc
