@@ -13,8 +13,10 @@
       confirm = true;
       completeopt = [
         "menuone"
-        "noinsert"
-        "noselect"
+        "preselect"
+        "popup"
+        "nosort"
+        "fuzzy"
       ];
       textwidth = 100;
       swapfile = false;
@@ -23,6 +25,7 @@
       smoothscroll = true;
       termguicolors = true;
       winborder = "rounded";
+      pumborder = "rounded";
       cursorline = true;
       wrap = true;
       ignorecase = true;
