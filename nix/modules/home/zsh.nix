@@ -55,6 +55,9 @@
     initContent = ''
       [[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv zsh)"
       [[ -r ~/.orbstack/shell/init.zsh ]] && source ~/.orbstack/shell/init.zsh
+      if command -v rex >/dev/null 2>&1; then
+        source <(rex completion zsh)
+      fi
     '';
   };
 
