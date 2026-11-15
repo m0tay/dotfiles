@@ -28,6 +28,8 @@
       pumborder = "rounded";
       cursorline = true;
       wrap = true;
+      linebreak = true;
+      conceallevel = 2;
       ignorecase = true;
       expandtab = true;
       shiftwidth = 4;
