@@ -332,7 +332,7 @@
       {
         mode = "n";
         key = "<leader>cfg";
-        action = ":e ~/.dotfiles/nix/modules/home/nvim/nvim.nix<CR>";
+        action = ":e ~/.dotfiles/nix/modules/home/nvim.nix<CR>";
         options.desc = "edit nixvim config";
       }
       # Neovide / macOS clipboard
