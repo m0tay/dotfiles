@@ -29,7 +29,7 @@
         ./modules/packages.nix
         ./modules/homebrew.nix
         home-manager.darwinModules.home-manager
-        ./modules/home
+        ./modules/home.nix
       ];
     };
   };

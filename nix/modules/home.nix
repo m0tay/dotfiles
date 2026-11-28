@@ -16,7 +16,7 @@
           nixvim.homeModules.nixvim
         ]
         ++ lib.fileset.toList (
-          lib.fileset.fileFilter (file: file.hasExt "nix" && file.name != "default.nix") ./.
+          lib.fileset.fileFilter (file: file.hasExt "nix") ./home
         );
       home.stateVersion = "26.05";
     };
