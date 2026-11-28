@@ -22,7 +22,6 @@
     brews = [
       "uutils-findutils"
       "uutils-diffutils"
-      "ollama"
       "iproute2mac"
     ];
 
@@ -55,6 +54,7 @@
       "docker/tap/sbx"
       "mach-local/validation/mach" # Verified local archive; public release pending GitHub authentication.
       "driceroland/tap/search"
+      "ladybird"
 
       "font-0xproto-nerd-font"
       "font-annotationmono-nerd-font" # TALVEZ: uma Nerd Font chega

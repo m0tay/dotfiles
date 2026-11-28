@@ -10,6 +10,7 @@
     nixvim.url = "github:nix-community/nixvim/nixos-26.05";
     nixvim.inputs.nixpkgs.follows = "nixpkgs";
     neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
+    pi.url = "github:earendil-works/pi/stable";
   };
 
   outputs = {
@@ -18,10 +19,11 @@
     home-manager,
     nixvim,
     neovim-nightly-overlay,
+    pi,
     ...
   }: {
     darwinConfigurations."Douglass-MacBook-Pro" = nix-darwin.lib.darwinSystem {
-      specialArgs = {inherit self nixvim neovim-nightly-overlay;};
+      specialArgs = {inherit self nixvim neovim-nightly-overlay pi;};
       modules = [
         ./modules/system.nix
         ./modules/packages.nix

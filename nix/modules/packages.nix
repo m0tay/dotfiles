@@ -1,9 +1,19 @@
 {
   pkgs,
   neovim-nightly-overlay,
+  pi,
   ...
 }: {
   nixpkgs.overlays = [neovim-nightly-overlay.overlays.default];
+
+  launchd.user.agents.ollama = {
+    command = "${pkgs.ollama}/bin/ollama serve";
+    environment.OLLAMA_CONTEXT_LENGTH = "65536";
+    serviceConfig = {
+      RunAtLoad = true;
+      KeepAlive = true;
+    };
+  };
 
   environment.systemPackages = with pkgs; [
     kubectl
@@ -37,6 +47,8 @@
     nixd
     alejandra
     codex
+    ollama
+    pi.packages.${pkgs.stdenv.hostPlatform.system}.default
     btop
 
     nmap
@@ -47,6 +59,7 @@
     awscli2
 
     go
+    nodejs
     rustup
     uv
     gnumake
