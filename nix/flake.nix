@@ -11,6 +11,7 @@
     nixvim.inputs.nixpkgs.follows = "nixpkgs";
     neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
     pi.url = "github:earendil-works/pi/stable";
+    mach.url = "git+file:///Users/douglaslobo/Developer/mach?ref=main";
   };
 
   outputs = {
@@ -20,6 +21,7 @@
     nixvim,
     neovim-nightly-overlay,
     pi,
+    mach,
     ...
   }: {
     darwinConfigurations."Douglass-MacBook-Pro" = nix-darwin.lib.darwinSystem {
@@ -28,6 +30,8 @@
         ./modules/system.nix
         ./modules/packages.nix
         ./modules/homebrew.nix
+        mach.darwinModules.default
+        ./modules/mach.nix
         home-manager.darwinModules.home-manager
         ./modules/home.nix
       ];
