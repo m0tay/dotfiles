@@ -7,6 +7,8 @@
     MANROFFOPT = "-c";
     HOMEBREW_NO_ANALYTICS = "1";
     HOMEBREW_NO_ENV_HINTS = "1";
+    # Nix-built claude-code can't find a CA bundle on its own (SSL verification fails).
+    NODE_EXTRA_CA_CERTS = "/etc/ssl/certs/ca-certificates.crt";
   };
 
   home.sessionPath = [
