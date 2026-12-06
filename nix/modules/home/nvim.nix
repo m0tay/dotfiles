@@ -71,7 +71,7 @@
         enable = true;
         settings = {
           options = {
-            theme = "vague";
+            theme = "auto";
             globalstatus = true;
             icons_enabled = true;
             component_separators = {
