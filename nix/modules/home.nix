@@ -1,8 +1,145 @@
 {
   lib,
+  pkgs,
   nixvim,
+  neovim-nightly-overlay,
+  pi,
   ...
 }: {
+  nixpkgs.overlays = [neovim-nightly-overlay.overlays.default];
+  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) ["claude-code"];
+
+  launchd.user.agents.ollama = {
+    command = "${pkgs.ollama}/bin/ollama serve";
+    environment.OLLAMA_CONTEXT_LENGTH = "65536";
+    serviceConfig = {
+      RunAtLoad = true;
+      KeepAlive = true;
+    };
+  };
+
+  environment.systemPackages = with pkgs; [
+    kubectl
+    bat
+    fastfetch
+    direnv
+    nh
+    tree
+
+    uutils-coreutils-noprefix
+    fzf
+    fd
+    ripgrep
+    tmux
+    htop
+    curl
+    wget
+    rename
+    stow
+    yq-go
+    just
+    tealdeer
+    yazi
+    micro
+    gh
+    gnupg
+    pandoc
+    typst
+    newsraft
+    nixd
+    alejandra
+    codex
+    claude-code
+    ollama
+    pi.packages.${pkgs.stdenv.hostPlatform.system}.default
+    btop
+
+    nmap
+    ipcalc
+    wireguard-tools
+    httpie
+    opentofu
+    awscli2
+
+    go
+    nodejs
+    rustup
+    uv
+    gnumake
+    tree-sitter
+    harper
+  ];
+
+  homebrew = {
+    enable = true;
+
+    onActivation = {
+      autoUpdate = false;
+      upgrade = false;
+      cleanup = "none";
+    };
+
+    taps = [
+      "derailed/k9s"
+      {
+        name = "m0tay/miranda";
+        clone_target = "git@github.com:m0tay/homebrew-miranda.git";
+      }
+      "nikitabobko/tap"
+      "y3owk1n/tap"
+      "docker/tap"
+    ];
+
+    brews = [
+      "uutils-findutils"
+      "uutils-diffutils"
+      "iproute2mac"
+      "pinentry-mac" # Homebrew, not Nix: stable binary keeps the keychain ACL valid
+    ];
+
+    casks = [
+      "aerospace"
+      "anki"
+      "bruno"
+      "discord"
+      "dotnet-sdk"
+      "handy"
+      "helium-browser"
+      "jetbrains-toolbox"
+      "kiwix"
+      "localsend"
+      "mongodb-compass"
+      "neru"
+      "notunes"
+      "obsidian"
+      "orbstack"
+      "pgadmin4"
+      "transmission"
+      "whatsapp"
+      "racket"
+      "modrinth"
+      "macusb"
+      "vorssaint"
+      "snapzy"
+      "codex-app"
+      "claude"
+      "zed"
+      "docker/tap/sbx"
+      "driceroland/tap/search"
+      "ladybird"
+
+      "font-0xproto-nerd-font"
+      "font-annotationmono-nerd-font" # TALVEZ: uma Nerd Font chega
+    ];
+  };
+
+  # Mach (Go, v0.16+) from ~/Developer/mach. Replaces the Rust Homebrew cask.
+  # The module registers the socket-activated controller; the menu bar item is off.
+  programs.mach = {
+    enable = true;
+    menu.enable = false;
+  };
+
   users.users.douglaslobo.home = "/Users/douglaslobo";
 
   home-manager = {
