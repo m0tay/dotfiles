@@ -1,10 +1,12 @@
 {
+  lib,
   pkgs,
   neovim-nightly-overlay,
   pi,
   ...
 }: {
   nixpkgs.overlays = [neovim-nightly-overlay.overlays.default];
+  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) ["claude-code"];
 
   launchd.user.agents.ollama = {
     command = "${pkgs.ollama}/bin/ollama serve";
@@ -47,6 +49,7 @@
     nixd
     alejandra
     codex
+    claude-code
     ollama
     pi.packages.${pkgs.stdenv.hostPlatform.system}.default
     btop

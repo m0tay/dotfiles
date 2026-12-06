@@ -50,6 +50,7 @@
       "vorssaint"
       "snapzy"
       "codex-app"
+      "claude"
       "zed"
       "docker/tap/sbx"
       "driceroland/tap/search"
