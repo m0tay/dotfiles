@@ -68,11 +68,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796599555,
-        "narHash": "sha256-RvshLb2cZHgVwNvHey7Xh7qV5L72jTvEZAxSjAfs0nA=",
+        "lastModified": 1796681540,
+        "narHash": "sha256-mzPUlMHeGFS6/oshZztEKX/F8HxZ3KeFgl02AwoAvc4=",
         "ref": "main",
-        "rev": "86a3336c6b55edba1a8f47f9191bb739db9ff288",
-        "revCount": 405,
+        "rev": "a497a8e6c3c659b600a2ccf047a96495cfefc90a",
+        "revCount": 457,
         "type": "git",
         "url": "file:///Users/douglaslobo/Developer/mach"
       },
