@@ -138,6 +138,25 @@
   programs.mach = {
     enable = true;
     menu.enable = false;
+    # Root mach-networkd helper: named vmnet networks for `machctl vm create --network dev`.
+    networking = {
+      enable = true;
+      uid = 501;
+      networks.dev = {
+        mode = "shared";
+        cidr = "192.168.106.0/24";
+        gateway = "192.168.106.1";
+        dhcp.start = "192.168.106.2";
+        dhcp.end = "192.168.106.99";
+        pool.start = "192.168.106.100";
+        pool.end = "192.168.106.254";
+      };
+      # Bridged onto Wi-Fi: VMs take an address from the LAN's DHCP server.
+      networks.lan = {
+        mode = "bridged";
+        interface = "en0";
+      };
+    };
   };
 
   users.users.douglaslobo.home = "/Users/douglaslobo";
