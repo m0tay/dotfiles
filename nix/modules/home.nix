@@ -112,7 +112,6 @@
       "neru"
       "notunes"
       "obsidian"
-      "orbstack"
       "pgadmin4"
       "transmission"
       "whatsapp"
