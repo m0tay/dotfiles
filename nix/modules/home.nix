@@ -6,7 +6,13 @@
   pi,
   ...
 }: {
-  nixpkgs.overlays = [neovim-nightly-overlay.overlays.default];
+  # Use the overlay's own build (pinned to its nixpkgs and libghostty); applying
+  # its overlay to our nixpkgs builds nightly against an older libghostty.
+  nixpkgs.overlays = [
+    (final: prev: {
+      neovim-unwrapped = neovim-nightly-overlay.packages.${prev.stdenv.hostPlatform.system}.neovim;
+    })
+  ];
   nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) ["claude-code"];
 
   launchd.user.agents.ollama = {
