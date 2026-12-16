@@ -33,10 +33,5 @@
         ./modules/home.nix
       ];
     };
-
-    # Linux builder VM managed by Mach (see hosts/mach-builder.nix).
-    nixosConfigurations.mach-builder = mach.nixosConfigurations.nixos-guest-example.extendModules {
-      modules = [ ./hosts/mach-builder.nix ];
-    };
   };
 }
