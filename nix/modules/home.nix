@@ -82,61 +82,62 @@
     onActivation = {
       autoUpdate = false;
       upgrade = false;
-      cleanup = "none";
+      cleanup = "uninstall"; # remove anything not listed below
     };
 
+    # Casks from third-party taps need their tap listed, or cleanup untaps it.
     taps = [
-      "derailed/k9s"
-      {
-        name = "m0tay/miranda";
-        clone_target = "git@github.com:m0tay/homebrew-miranda.git";
-      }
-      "nikitabobko/tap"
-      "y3owk1n/tap"
       "docker/tap"
+      "driceroland/tap"
+      "qeude/tap"
+      "y3owk1n/tap"
     ];
 
     brews = [
-      "uutils-findutils"
-      "uutils-diffutils"
       "iproute2mac"
       "pinentry-mac" # Homebrew, not Nix: stable binary keeps the keychain ACL valid
+      "tailscale"
+      "uutils-diffutils"
+      "uutils-findutils"
     ];
 
     casks = [
-      "aerospace"
       "anki"
       "bruno"
+      "chatgpt"
+      "claude"
+      "codex-app"
+      "defi"
       "discord"
+      "docker/tap/sbx"
       "dotnet-sdk"
+      "driceroland/tap/search" # qualified: a different "search" cask exists
+      "ghostty"
       "handy"
       "helium-browser"
       "jetbrains-toolbox"
       "kiwix"
+      "ladybird"
       "localsend"
+      "macusb"
+      "modrinth"
       "mongodb-compass"
       "neru"
       "notunes"
       "obsidian"
       "pgadmin4"
-      "transmission"
-      "whatsapp"
       "racket"
-      "modrinth"
-      "macusb"
-      "vorssaint"
       "snapzy"
-      "codex-app"
-      "claude"
+      "transmission"
+      "vorssaint"
+      "whatsapp"
       "zed"
-      "docker/tap/sbx"
-      "driceroland/tap/search"
-      "ladybird"
 
       "font-0xproto-nerd-font"
       "font-annotationmono-nerd-font" # TALVEZ: uma Nerd Font chega
     ];
   };
+
 
   # Mach (Go, v0.16+) from ~/Developer/mach. Replaces the Rust Homebrew cask.
   # The module registers the socket-activated controller; the menu bar item is off.

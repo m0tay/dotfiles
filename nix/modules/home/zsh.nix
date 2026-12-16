@@ -17,7 +17,6 @@
     "${config.home.homeDirectory}/go/bin"
     "${config.home.homeDirectory}/.dotnet/tools"
     "${config.home.homeDirectory}/.lmstudio/bin"
-    "/opt/homebrew/opt/uutils-coreutils/libexec/uubin"
     "/opt/homebrew/opt/uutils-findutils/libexec/uubin"
     "/opt/homebrew/opt/uutils-diffutils/libexec/uubin"
   ];
