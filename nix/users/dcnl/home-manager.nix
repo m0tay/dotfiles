@@ -1,0 +1,92 @@
+{
+  inputs,
+  lib,
+  pkgs,
+  ...
+}: let
+  isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
+  isLinux = pkgs.stdenv.hostPlatform.isLinux;
+in {
+  imports = [
+    inputs.nixvim.homeModules.nixvim
+    inputs.rex.homeManagerModules.default
+    ./home/git.nix
+    ./home/nvim.nix
+    ./home/zsh.nix
+  ];
+
+  xdg.enable = true;
+  programs.bat.enable = true;
+
+  # Personal Rex server in the VM, reached from Rex for Mac over SSH.
+  services.rex.enable = isLinux;
+  # Needed for Rex's SSH terminfo fallback; on the Mac ~/.ssh/config stays hand-written.
+  programs.ssh = {
+    enable = isLinux;
+    enableDefaultConfig = false;
+  };
+
+  # The Mac is the terminal and GUI host; development happens in the VM.
+  home.packages = with pkgs;
+  # Both: a comfortable shell anywhere
+    [
+      # uutils over the system's BSD (macOS) or GNU (NixOS) tools
+      uutils-coreutils-noprefix
+      uutils-findutils
+      uutils-diffutils
+
+      btop
+      curl
+      fastfetch
+      fd
+      fzf
+      gh
+      just
+      micro
+      rename
+      ripgrep
+      tealdeer
+      tree
+      wget
+      yq-go
+
+      # Nix tooling on both, so the config stays editable without the VM
+      alejandra
+      nixd
+
+      pi-coding-agent
+    ]
+    # Mac: AI CLIs, and GPG for the signing key that lives here
+    ++ lib.optionals isDarwin [
+      claude-code
+      codex
+      gnupg
+    ]
+    # VM: development
+    ++ lib.optionals isLinux [
+      gcc # NixOS has no C compiler by default (cargo, cgo, uv builds need one)
+      gnumake
+      go
+      harper
+      nodejs
+      rustup
+      tree-sitter
+      uv
+
+      nh
+
+      awscli2
+      httpie
+      ipcalc
+      kubectl
+      nmap
+      opentofu
+      wireguard-tools
+
+      pandoc
+      typst
+      yazi
+    ];
+
+  home.stateVersion = "26.05";
+}

@@ -1,8 +1,11 @@
 {
-  description = "trying out nix";
+  description = "Douglas's machines: a MacBook (nix-darwin) and a Mach NixOS VM";
 
   inputs = {
+    # Everything comes from stable; the overlay below picks single packages from unstable.
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.11";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+
     nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
     home-manager.url = "github:nix-community/home-manager/release-26.11";
@@ -10,28 +13,40 @@
     nixvim.url = "github:nix-community/nixvim/nixos-26.11";
     nixvim.inputs.nixpkgs.follows = "nixpkgs";
     neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
-    pi.url = "github:earendil-works/pi/stable";
+
+    # Mach host module (Mac) and guest module (VM). The VM reaches this path through the /Users share.
     mach.url = "git+file:///Users/douglaslobo/Developer/mach?ref=main";
+
+    # Rex server for the VM. On the Mac, Rex.app ships and updates its own CLI.
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+    rex.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = {
-    self,
-    nix-darwin,
-    home-manager,
-    nixvim,
-    neovim-nightly-overlay,
-    pi,
-    mach,
-    ...
-  }: {
-    darwinConfigurations."Douglass-MacBook-Pro" = nix-darwin.lib.darwinSystem {
-      specialArgs = {inherit self nixvim neovim-nightly-overlay pi;};
-      modules = [
-        ./modules/system.nix
-        mach.darwinModules.default
-        home-manager.darwinModules.home-manager
-        ./modules/home.nix
-      ];
+  outputs = {nixpkgs, ...} @ inputs: let
+    overlays = [
+      (_final: prev: let
+        system = prev.stdenv.hostPlatform.system;
+        unstable = inputs.nixpkgs-unstable.legacyPackages.${system};
+      in {
+        # Use the overlay's own build (pinned to its nixpkgs and libghostty); applying
+        # its overlay to our nixpkgs builds nightly against an older libghostty.
+        neovim-unwrapped = inputs.neovim-nightly-overlay.packages.${system}.neovim;
+
+        pi-coding-agent = unstable.pi-coding-agent;
+      })
+    ];
+
+    mkSystem = import ./lib/mksystem.nix {inherit nixpkgs overlays inputs;};
+  in {
+    darwinConfigurations.mbpro = mkSystem "mbpro" {
+      system = "aarch64-darwin";
+      user = "douglaslobo";
+      darwin = true;
+    };
+
+    nixosConfigurations.mach = mkSystem "mach" {
+      system = "aarch64-linux";
+      user = "dcnl";
     };
   };
 }

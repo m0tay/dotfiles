@@ -1,13 +1,15 @@
-{
-  pkgs,
-  config,
-  ...
-}: {
+{pkgs, ...}: let
+  # Language servers live in the VM, where development happens; the Mac keeps only nixd and lua_ls
+  # so the config stays editable without the VM.
+  isLinux = pkgs.stdenv.hostPlatform.isLinux;
+  # nixd evaluates this repo (via the /Users share) for option completion of both machines.
+  flake = ''(builtins.getFlake "/Users/douglaslobo/.dotfiles/nix")'';
+in {
   programs.nixvim = {
     enable = true;
     defaultEditor = true;
+    vimAlias = true;
     nixpkgs.useGlobalPackages = true;
-    package = pkgs.neovim-unwrapped;
 
     globals = {
       mapleader = " ";
@@ -32,11 +34,9 @@
       wildoptions = ["fuzzy"];
       path = ["**"];
       smoothscroll = true;
-      termguicolors = true;
       winborder = "rounded";
       pumborder = "rounded";
       cursorline = true;
-      wrap = true;
       linebreak = true;
       conceallevel = 2;
       ignorecase = true;
@@ -49,7 +49,6 @@
       splitright = true;
       splitbelow = true;
       undofile = true;
-      foldenable = true;
       foldlevel = 99;
       foldmethod = "marker";
       cmdheight = 0;
@@ -75,9 +74,7 @@
         enable = true;
         settings = {
           options = {
-            theme = "auto";
             globalstatus = true;
-            icons_enabled = true;
             component_separators = {
               left = "";
               right = "";
@@ -87,18 +84,7 @@
               right = "";
             };
           };
-          sections = {
-            lualine_a = ["mode"];
-            lualine_b = [
-              "branch"
-              "diff"
-              "diagnostics"
-            ];
-            lualine_c = ["filename"];
-            lualine_x = ["filetype"];
-            lualine_y = ["progress"];
-            lualine_z = ["location"];
-          };
+          sections.lualine_x = ["filetype"];
         };
       };
 
@@ -152,51 +138,43 @@
             enable = true;
             settings = {
               nixpkgs = {
-                expr = "import (builtins.getFlake \"${config.home.homeDirectory}/.dotfiles/nix\").inputs.nixpkgs { }";
+                expr = "import ${flake}.inputs.nixpkgs { }";
               };
               options = {
-                darwin = {
-                  expr = ''(builtins.getFlake "${config.home.homeDirectory}/.dotfiles/nix").darwinConfigurations."Douglass-MacBook-Pro".options'';
-                };
-                home_manager = {
-                  expr = ''(builtins.getFlake "${config.home.homeDirectory}/.dotfiles/nix").darwinConfigurations."Douglass-MacBook-Pro".options.home-manager.users.value.douglaslobo'';
-                };
+                darwin.expr = "${flake}.darwinConfigurations.mbpro.options";
+                nixos.expr = "${flake}.nixosConfigurations.mach.options";
+                home_manager.expr = "${flake}.nixosConfigurations.mach.options.home-manager.users.value.dcnl";
               };
             };
           };
 
-          gopls.enable = true;
-          gopls.package = null;
+          gopls.enable = isLinux;
           rust_analyzer = {
-            enable = true;
+            enable = isLinux;
             installCargo = false;
             installRustc = false;
           };
-          tinymist.enable = true;
-          pyright.enable = true;
-          ruff.enable = true;
+          tinymist.enable = isLinux;
+          pyright.enable = isLinux;
+          ruff.enable = isLinux;
           lua_ls.enable = true;
           bashls = {
-            enable = true;
+            enable = isLinux;
             filetypes = [
               "sh"
               "bash"
               "zsh"
             ];
           };
-          racket_langserver = {
-            enable = true;
-            package = null;
-          };
         };
       };
 
-      typst-preview.enable = true;
+      typst-preview.enable = isLinux;
     };
     autoCmd = [
       {
         event = "TextYankPost";
-        command = "silent! lua vim.highlight.on_yank()";
+        command = "silent! lua vim.hl.on_yank()";
         desc = "highlight yanked text";
       }
       {
@@ -336,36 +314,8 @@
       {
         mode = "n";
         key = "<leader>cfg";
-        action = ":e ~/.dotfiles/nix/modules/home/nvim.nix<CR>";
+        action = ":e ~/.dotfiles/nix/users/dcnl/home/nvim.nix<CR>";
         options.desc = "edit nixvim config";
-      }
-      # Neovide / macOS clipboard
-      {
-        mode = "v";
-        key = "<D-c>";
-        action = "\"+y";
-        options.silent = true;
-      }
-      {
-        mode = [
-          "n"
-          "v"
-        ];
-        key = "<D-v>";
-        action = "\"+P";
-        options.silent = true;
-      }
-      {
-        mode = "i";
-        key = "<D-v>";
-        action = "<C-r><C-p>+";
-        options.silent = true;
-      }
-      {
-        mode = "c";
-        key = "<D-v>";
-        action = "<C-r>+";
-        options.silent = true;
       }
     ];
   };

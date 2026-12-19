@@ -1,24 +1,20 @@
-{config, ...}: {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: {
   home.sessionVariables = {
-    EDITOR = "nvim";
-    VISUAL = "nvim";
     LESS = "-R -F -X -i -M";
     MANPAGER = "sh -c 'col -bx | bat -l man -p --color=always'";
     MANROFFOPT = "-c";
-    HOMEBREW_NO_ANALYTICS = "1";
-    HOMEBREW_NO_ENV_HINTS = "1";
-    # Nix-built claude-code can't find a CA bundle on its own (SSL verification fails).
-    NODE_EXTRA_CA_CERTS = "/etc/ssl/certs/ca-certificates.crt";
   };
 
+  # Binaries installed outside Nix: rex, pkgit, uv (~/.local/bin), rustup + `cargo install`, `go install`.
   home.sessionPath = [
     "${config.home.homeDirectory}/.local/bin"
     "${config.home.homeDirectory}/.cargo/bin"
     "${config.home.homeDirectory}/go/bin"
-    "${config.home.homeDirectory}/.dotnet/tools"
-    "${config.home.homeDirectory}/.lmstudio/bin"
-    "/opt/homebrew/opt/uutils-findutils/libexec/uubin"
-    "/opt/homebrew/opt/uutils-diffutils/libexec/uubin"
   ];
 
   programs.direnv = {
@@ -28,9 +24,7 @@
 
   programs.zsh = {
     enable = true;
-    enableCompletion = true;
     syntaxHighlighting.enable = true;
-
     autocd = true;
 
     history = {
@@ -44,17 +38,16 @@
     };
 
     shellAliases = {
-      ls = "ls --color=auto";
-      ll = "ls -lah --color=auto";
+      ls = "ls --color=auto -p"; # -p: trailing / on directories
+      ll = "ls -lah";
       grep = "grep --color=auto";
-      vim = "nvim";
+      nano = "micro";
       k = "kubectl";
       ff = "fastfetch";
       ndev = "nix develop -c $SHELL";
     };
 
     initContent = ''
-      [[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv zsh)"
       if command -v rex >/dev/null 2>&1; then
         source <(rex completion zsh)
       fi
@@ -63,7 +56,6 @@
 
   programs.starship = {
     enable = true;
-    enableZshIntegration = true;
     settings = {
       add_newline = false;
       format = "$directory$git_branch$nix_shell$sudo$character";
