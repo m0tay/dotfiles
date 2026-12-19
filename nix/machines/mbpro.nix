@@ -20,11 +20,13 @@
     };
   };
 
-  # Mach (Go, v0.16+) from ~/Developer/mach. Replaces the Rust Homebrew cask.
+  # Mach from its pinned release (flake input `mach`).
   # The module registers the socket-activated controller; the menu bar item is off.
   programs.mach = {
     enable = true;
     menu.enable = false;
+    # Mach-managed Linux VM that Nix on the Mac uses as a remote builder (aarch64-linux).
+    linuxBuilder.enable = true;
     # Root mach-networkd helper: named vmnet networks for `machctl vm create --network dev`.
     networking = {
       enable = true;

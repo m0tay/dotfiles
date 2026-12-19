@@ -26,6 +26,15 @@ in {
     enableDefaultConfig = false;
   };
 
+  # The VM's own SSH key (git push + commit signing). Generated in the VM, never copied;
+  # a recreated VM makes a new one, so add its .pub to the forges again.
+  home.activation.sshKey = lib.mkIf isLinux (lib.hm.dag.entryAfter ["writeBoundary"] ''
+    if [ ! -e "$HOME/.ssh/id_ed25519" ]; then
+      run mkdir -p -m 700 "$HOME/.ssh"
+      run ${pkgs.openssh}/bin/ssh-keygen -q -t ed25519 -N "" -C "dcnl@mach" -f "$HOME/.ssh/id_ed25519"
+    fi
+  '');
+
   # The Mac is the terminal and GUI host; development happens in the VM.
   home.packages = with pkgs;
   # Both: a comfortable shell anywhere
@@ -64,6 +73,11 @@ in {
     ]
     # VM: development
     ++ lib.optionals isLinux [
+      # Copy to the Mac's clipboard from the headless VM through the terminal (OSC 52).
+      (writeShellScriptBin "pbcopy" ''
+        printf '\033]52;c;%s\a' "$(${coreutils}/bin/base64 -w0)" > /dev/tty
+      '')
+
       gcc # NixOS has no C compiler by default (cargo, cgo, uv builds need one)
       gnumake
       go

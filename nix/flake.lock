@@ -70,16 +70,16 @@
       "locked": {
         "lastModified": 1797289265,
         "narHash": "sha256-RDNb2CkSiqvTndqfBawDv0SGW1XW3ouMXsi/UHCgKjQ=",
-        "ref": "main",
+        "owner": "m0tay",
+        "repo": "mach",
         "rev": "bf5ea6b1da9c468ac188b0ae4a4d8514486c9bf0",
-        "revCount": 564,
-        "type": "git",
-        "url": "file:///Users/douglaslobo/Developer/mach"
+        "type": "github"
       },
       "original": {
-        "ref": "main",
-        "type": "git",
-        "url": "file:///Users/douglaslobo/Developer/mach"
+        "owner": "m0tay",
+        "ref": "v0.39.0",
+        "repo": "mach",
+        "type": "github"
       }
     },
     "neovim-nightly-overlay": {

@@ -1,12 +1,23 @@
-{pkgs, ...}: {
+{pkgs, ...}: let
+  isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
+in {
   programs.git = {
     enable = true;
 
-    signing = {
-      key = "C17A78D5551E2126ED7D60EFB51E5F7876988A66";
-      # The GPG key lives only on the Mac.
-      signByDefault = pkgs.stdenv.hostPlatform.isDarwin;
-    };
+    # Mac: the GPG key that lives only there. VM: its own SSH key (made on first
+    # activation, see home-manager.nix); add its .pub to Codeberg/GitHub as a signing key.
+    signing =
+      if isDarwin
+      then {
+        format = "openpgp";
+        key = "C17A78D5551E2126ED7D60EFB51E5F7876988A66";
+        signByDefault = true;
+      }
+      else {
+        format = "ssh";
+        key = "~/.ssh/id_ed25519.pub";
+        signByDefault = true;
+      };
 
     ignores = [
       "**/.claude/settings.local.json"

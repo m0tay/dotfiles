@@ -14,8 +14,9 @@
     nixvim.inputs.nixpkgs.follows = "nixpkgs";
     neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
 
-    # Mach host module (Mac) and guest module (VM). The VM reaches this path through the /Users share.
-    mach.url = "git+file:///Users/douglaslobo/Developer/mach?ref=main";
+    # Mach host module (Mac) and guest module (VM), pinned to a release so work on
+    # Mach's main branch never changes the Mach you use daily. Bump with `just mach-bump TAG`.
+    mach.url = "github:m0tay/mach/v0.39.0";
 
     # Rex server for the VM. On the Mac, Rex.app ships and updates its own CLI.
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";

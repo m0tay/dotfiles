@@ -13,6 +13,9 @@
   };
 
   networking.hostName = "mach";
+  time.timeZone = "Europe/Lisbon";
+
+  virtualisation.docker.enable = true;
 
   # Its own tailnet device: the Mac's Tailscale doesn't route traffic from VMs.
   # Log in once with `sudo tailscale up`; the state survives rebuilds.

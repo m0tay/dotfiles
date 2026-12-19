@@ -7,7 +7,7 @@
 
   users.users.${currentSystemUser} = {
     isNormalUser = true;
-    extraGroups = ["wheel"];
+    extraGroups = ["wheel" "docker"];
     shell = pkgs.zsh;
     # Keep user services (the Rex server) running while logged out.
     linger = true;
@@ -18,4 +18,7 @@
   };
 
   security.sudo.wheelNeedsPassword = false;
+
+  # Projects live in the VM (push often); a recreated VM gets the folder back.
+  systemd.tmpfiles.rules = ["d /home/${currentSystemUser}/code 0755 ${currentSystemUser} users -"];
 }

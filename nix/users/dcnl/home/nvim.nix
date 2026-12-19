@@ -1,4 +1,8 @@
-{pkgs, ...}: let
+{
+  lib,
+  pkgs,
+  ...
+}: let
   # Language servers live in the VM, where development happens; the Mac keeps only nixd and lua_ls
   # so the config stays editable without the VM.
   isLinux = pkgs.stdenv.hostPlatform.isLinux;
@@ -12,6 +16,8 @@ in {
     nixpkgs.useGlobalPackages = true;
 
     globals = {
+      # The headless VM has no system clipboard: "+y goes to the Mac through the terminal.
+      clipboard = lib.mkIf isLinux "osc52";
       mapleader = " ";
       netrw_banner = 0;
       netrw_liststyle = 1;
