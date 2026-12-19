@@ -72,7 +72,7 @@ vm-recreate confirm="" cpus="4" memory="8192" disk="20":
       echo "Recreates the '{{vm}}' VM from Mach's stock NixOS image + this flake."
       echo "VM-only state is lost: unpushed work in ~/code, logins (gh, tailscale), the VM's SSH key."
       echo "Run: just vm-recreate yes"
-      exit 1
+      exit 0
     fi
 
     # 1. Keep the old VM aside instead of deleting it (rename needs it stopped)
