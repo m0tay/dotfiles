@@ -65,7 +65,7 @@ vm-switch:
 
 # Rebuild the VM from scratch from this flake; keeps the old VM aside (Mac only)
 [macos]
-vm-recreate confirm="" cpus="5" memory="8192" disk="20":
+vm-recreate confirm="" cpus="4" memory="8192" disk="20":
     #!/usr/bin/env bash
     set -euo pipefail
     if [ "{{confirm}}" != "yes" ]; then
