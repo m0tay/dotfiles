@@ -1,4 +1,8 @@
-{inputs, ...}: {
+{
+  config,
+  inputs,
+  ...
+}: {
   imports = [inputs.mach.darwinModules.default];
 
   services.tailscale.enable = true;
@@ -46,6 +50,20 @@
         interface = "en0";
       };
     };
+  };
+
+  # Determinate Nix (nix.enable = false) reads this file; nix-darwin can't set
+  # nix.settings, so Mach's builder record is added here. The hash lets nix-darwin
+  # take over the installer-written file. After a change, reload the daemon once:
+  #   sudo launchctl kickstart -k system/systems.determinate.nix-daemon
+  environment.etc."nix/nix.custom.conf" = {
+    knownSha256Hashes = ["6e65fc3c2f8a6266378a6fc9a0fd8b60f4171cd4f786e1cad5035ec8588dacd8"];
+    text = ''
+      extra-substituters = https://nix-community.cachix.org
+      extra-trusted-public-keys = nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
+      builders-use-substitutes = true
+      builders = @${config.programs.mach.stateDir}/linux-builder/machines
+    '';
   };
 
   system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
