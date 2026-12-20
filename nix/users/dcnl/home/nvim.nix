@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   ...
@@ -6,8 +7,13 @@
   # Language servers live in the VM, where development happens; the Mac keeps only nixd and lua_ls
   # so the config stays editable without the VM.
   isLinux = pkgs.stdenv.hostPlatform.isLinux;
-  # nixd evaluates this repo (via the /Users share) for option completion of both machines.
-  flake = ''(builtins.getFlake "/Users/douglaslobo/.dotfiles/nix")'';
+  # This repo's checkout: ~/.dotfiles on the Mac, the VM's own clone in ~/code/dotfiles.
+  dotfiles =
+    if isLinux
+    then "${config.home.homeDirectory}/code/dotfiles"
+    else "${config.home.homeDirectory}/.dotfiles";
+  # nixd evaluates the local checkout for option completion of both machines.
+  flake = ''(builtins.getFlake "${dotfiles}/nix")'';
 in {
   programs.nixvim = {
     enable = true;
@@ -320,7 +326,7 @@ in {
       {
         mode = "n";
         key = "<leader>cfg";
-        action = ":e ~/.dotfiles/nix/users/dcnl/home/nvim.nix<CR>";
+        action = ":e ${dotfiles}/nix/users/dcnl/home/nvim.nix<CR>";
         options.desc = "edit nixvim config";
       }
     ];

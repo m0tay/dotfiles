@@ -1,5 +1,7 @@
 # NixOS guest in a Mach VM. Disks, boot, network and the Mach agent come from
-# Mach's guest module; the Mac's /Users is mounted at the same path.
+# Mach's guest module. The VM sees only the host folders it was created with
+# (`just vm-new`: ~/Downloads, read-only), mounted at the same path. It keeps its
+# own clone of this repo in ~/code/dotfiles; changes travel through git.
 {
   inputs,
   currentSystemUser,
@@ -30,14 +32,7 @@
     };
   };
 
-  # The shared repos show up owned by root, so Git (and Nix's flake fetcher) refuse them.
-  programs.git = {
-    enable = true;
-    config.safe.directory = [
-      "/Users/douglaslobo/.dotfiles"
-      "/Users/douglaslobo/Developer/mach"
-    ];
-  };
+  programs.git.enable = true;
 
   nix.settings = {
     experimental-features = ["nix-command" "flakes"];
