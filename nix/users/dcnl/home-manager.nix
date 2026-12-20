@@ -21,7 +21,8 @@ in {
 
   # Personal Rex server in the VM, reached from Rex for Mac over SSH.
   services.rex.enable = isLinux;
-  programs.tangled.enable = true;
+  # Mac only for now: compiling it needs more than the VM's 8 GB (rustc was OOM-killed).
+  programs.tangled.enable = isDarwin;
   # Needed for Rex's SSH terminfo fallback; on the Mac ~/.ssh/config stays hand-written.
   programs.ssh = {
     enable = isLinux;
