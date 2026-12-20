@@ -21,6 +21,9 @@
     # Rex server for the VM. On the Mac, Rex.app ships and updates its own CLI.
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
     rex.inputs.nixpkgs.follows = "nixpkgs";
+
+    # Tangled CLI (atproto forge, knot.dcnl.dev).
+    tangled.url = "git+https://tangled.org/tangled.org/core";
   };
 
   outputs = {nixpkgs, ...} @ inputs: let

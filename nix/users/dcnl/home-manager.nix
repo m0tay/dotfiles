@@ -10,6 +10,7 @@ in {
   imports = [
     inputs.nixvim.homeModules.nixvim
     inputs.rex.homeManagerModules.default
+    inputs.tangled.homeManagerModules.cli
     ./home/git.nix
     ./home/nvim.nix
     ./home/zsh.nix
@@ -20,6 +21,7 @@ in {
 
   # Personal Rex server in the VM, reached from Rex for Mac over SSH.
   services.rex.enable = isLinux;
+  programs.tangled.enable = true;
   # Needed for Rex's SSH terminfo fallback; on the Mac ~/.ssh/config stays hand-written.
   programs.ssh = {
     enable = isLinux;
