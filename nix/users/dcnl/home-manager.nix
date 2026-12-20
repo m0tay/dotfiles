@@ -27,7 +27,14 @@ in {
   programs.ssh = {
     enable = isLinux;
     enableDefaultConfig = false;
+    # The Mac's id_github, copied into the VM by hand (not in git): GitHub and the knot.
+    matchBlocks."github.com knot.dcnl.dev" = {
+      identityFile = "~/.ssh/id_github";
+      identitiesOnly = true;
+      addKeysToAgent = "yes";
+    };
   };
+  services.ssh-agent.enable = isLinux;
 
   # The VM's own SSH key (git push + commit signing). Generated in the VM, never copied;
   # a recreated VM makes a new one, so add its .pub to the forges again.
